@@ -62,16 +62,16 @@ function buy() {
 </script>
 
 <template>
-  <div class="shell pt-[clamp(25px,6.4vw,80px)]">
+  <div class="shell pt-[clamp(25px,6.4vw,80px)] max-[450px]:pt-11">
     <section v-if="voucher" class="mb-[18px] flex flex-wrap justify-between gap-2 border border-brand px-4 py-3 text-brand" aria-label="示範展覽通過代碼">
       <strong>示範展覽通過代碼</strong>
       <code>{{ voucher.code }}</code>
     </section>
-    <div class="grid gap-x-[30px] gap-y-6 wide:grid-cols-2">
+    <div class="grid gap-x-[30px] gap-y-6 max-[450px]:gap-y-10 wide:grid-cols-2">
       <section aria-labelledby="detail-title">
         <div class="relative">
           <ExhibitImage
-            class="aspect-[540/256] w-full object-cover max-[450px]:aspect-[1.55]"
+            class="aspect-[540/256] w-full object-cover max-[450px]:aspect-[345/256]"
             :name="item.image"
             :alt="item.alt"
             sizes="(min-width: 900px) 540px, (min-width: 768px) calc(100vw - 48px), calc(100vw - 30px)"
@@ -86,7 +86,7 @@ function buy() {
             ><span>{{ item.end }}</span>
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-x-[5px] pt-[3px] [&_.icon-button]:min-w-[35px]">
+        <div class="flex flex-wrap items-center gap-x-[5px] pt-[3px] [&_.icon-button]:min-w-[35px] max-[450px]:[&_.icon-button]:w-7 max-[450px]:[&_.icon-button]:min-w-7">
           <h1 id="detail-title" class="text-xl font-bold">{{ item.title }}</h1>
           <a
             class="icon-button"
@@ -121,15 +121,15 @@ function buy() {
       </section>
       <section
         id="tickets"
-        class="grid content-start gap-[18px] wide:gap-[42px]"
+        class="grid content-start gap-[18px] max-[450px]:gap-12 wide:gap-[42px]"
         aria-labelledby="ticket-title"
       >
         <h2 id="ticket-title" class="sr-only">選擇票券</h2>
         <div class="
-          grid grid-cols-2 items-center text-center max-[450px]:grid-cols-1 max-[450px]:gap-[18px]
+          grid grid-cols-2 items-center text-center max-[450px]:grid-cols-1 max-[450px]:gap-11
           wide:min-h-64
         ">
-          <div class="grid justify-items-center [&_output]:text-[1.875rem]">
+          <div class="grid justify-items-center [&_output]:text-[1.875rem] max-[450px]:gap-6 max-[450px]:[&_output]:text-[2.5rem]/[1.2]">
             <QuantityControl
               :quantity="quantity"
               label="選擇票券張數"
@@ -139,7 +139,7 @@ function buy() {
             <p class="text-muted">張</p>
           </div>
           <div class="wide:grid wide:min-h-full wide:content-center wide:border-l wide:border-divider">
-            <p class="text-[clamp(1.5rem,4vw,2.5rem)] font-bold" aria-live="polite">
+            <p class="text-[clamp(1.5rem,4vw,2.5rem)] font-bold max-[450px]:text-[2.5rem]/[1.2]" aria-live="polite">
               {{ newTaiwanDollars(unitPrice * quantity) }}
             </p>
             <fieldset class="types mx-auto mt-[11px] grid w-full max-w-48 grid-cols-3 border-0 p-0" :disabled="!cartReady">
@@ -161,7 +161,7 @@ function buy() {
             </fieldset>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3 wide:gap-[30px]">
+        <div class="grid grid-cols-2 gap-3 max-[450px]:gap-[15px] wide:gap-[30px]">
           <button
             class="button button--outline"
             type="button"
@@ -182,27 +182,27 @@ function buy() {
         </div>
       </section>
     </div>
-    <section class="mt-[clamp(32px,5vw,48px)] grid gap-7" aria-labelledby="story-title">
+    <section class="mt-[clamp(32px,5vw,48px)] grid gap-7 max-[450px]:mt-6 max-[450px]:gap-4" aria-labelledby="story-title">
       <ExhibitImage
         v-if="isSignatureShow"
         name="geometry"
-        class="aspect-[1110/400] w-full object-cover max-[450px]:aspect-[1.25]"
+        class="aspect-[1110/400] w-full object-cover max-[450px]:aspect-[345/400]"
         sizes="(min-width: 1158px) 1110px, (min-width: 768px) calc(100vw - 48px), calc(100vw - 30px)"
         preload-media="(min-width: 900px)"
         alt="由金屬三角面組成的建築立面"
       />
-      <div class="grid gap-5" :class="isSignatureShow ? 'wide:grid-cols-[minmax(0,350px)_minmax(0,1fr)] wide:gap-[30px]' : undefined">
+      <div class="grid gap-5" :class="isSignatureShow ? 'max-[450px]:contents wide:grid-cols-[minmax(0,350px)_minmax(0,1fr)] wide:gap-[30px]' : undefined">
         <ExhibitImage
           v-if="isSignatureShow"
           name="architecture"
           class="
-            aspect-[350/420] w-full object-cover max-[450px]:order-1 max-[450px]:aspect-square
+            aspect-[350/420] w-full object-cover max-[450px]:order-last max-[450px]:aspect-[345/559]
             wide:aspect-[350/560]
           "
           sizes="(min-width: 900px) 350px, 100vw"
           alt="交錯的白色鋼構與展場樓梯"
         />
-        <div v-reveal class="grid content-start gap-3">
+        <div v-reveal class="grid content-start gap-3 max-[450px]:order-first">
           <h2 id="story-title" class="text-xl font-bold">
             {{ isSignatureShow ? "藝饗宴" : "展覽介紹" }}
           </h2>
@@ -227,5 +227,9 @@ function buy() {
       </div>
     </section>
   </div>
-  <LazyRecommendations :exclude="item.id" :hydrate-on-visible="{ rootMargin: '250px' }" />
+  <LazyRecommendations
+    :exclude="item.id"
+    :swipe-on-mobile="isSignatureShow"
+    :hydrate-on-visible="{ rootMargin: '250px' }"
+  />
 </template>

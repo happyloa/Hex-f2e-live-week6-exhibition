@@ -3,7 +3,7 @@ import { A11y, Keyboard, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { exhibitionPath, findExhibition } from "~/data/exhibitions";
 
-const props = defineProps<{ exclude?: string }>();
+const props = defineProps<{ exclude?: string; swipeOnMobile?: boolean }>();
 const modules = [A11y, Keyboard, Pagination];
 const pagination = { clickable: true, bulletElement: "button" };
 const recommended = computed(() =>
@@ -27,15 +27,20 @@ const recommended = computed(() =>
       猜你也喜歡...
     </h2>
     <Swiper
-      class="recommend-list mt-2 [--swiper-pagination-color:var(--color-brand)] md:mt-6 md:pb-8 desktop:ml-[8.5%] [&_.swiper-wrapper]:m-0 [&_.swiper-wrapper]:list-none [&_.swiper-wrapper]:p-0 md:[&_.swiper-slide]:w-[min(350px,44%)] md:[&_.swiper-pagination-bullet]:mx-0 md:[&_.swiper-pagination-bullet]:size-6 md:[&_.swiper-pagination-bullet]:border-8 md:[&_.swiper-pagination-bullet]:border-white max-md:[&_.swiper-wrapper]:grid max-md:[&_.swiper-wrapper]:h-auto max-md:[&_.swiper-wrapper]:gap-4 max-md:[&_.swiper-wrapper]:transform-none! max-md:[&_.swiper-slide]:m-0! max-md:[&_.swiper-slide]:w-full max-md:[&_.swiper-slide:nth-child(n+4)]:hidden max-md:[&_.swiper-pagination]:hidden"
+      class="recommend-list mt-2 [--swiper-pagination-color:var(--color-brand)] md:mt-6 md:pb-8 desktop:ml-[8.5%] [&_.swiper-wrapper]:m-0 [&_.swiper-wrapper]:list-none [&_.swiper-wrapper]:p-0 md:[&_.swiper-slide]:w-[min(350px,44%)] md:[&_.swiper-pagination-bullet]:mx-0 md:[&_.swiper-pagination-bullet]:size-6 md:[&_.swiper-pagination-bullet]:border-8 md:[&_.swiper-pagination-bullet]:border-white"
+      :class="
+        swipeOnMobile
+          ? 'max-md:pb-8 max-md:[&_.swiper-slide]:w-full'
+          : 'max-md:[&_.swiper-wrapper]:grid max-md:[&_.swiper-wrapper]:h-auto max-md:[&_.swiper-wrapper]:gap-4 max-md:[&_.swiper-wrapper]:transform-none! max-md:[&_.swiper-slide]:m-0! max-md:[&_.swiper-slide]:w-full max-md:[&_.swiper-slide:nth-child(n+4)]:hidden max-md:[&_.swiper-pagination]:hidden'
+      "
       wrapper-tag="ul"
       :modules="modules"
-      :enabled="false"
+      :enabled="swipeOnMobile"
       slides-per-view="auto"
       :speed="260"
-      :space-between="18"
+      :space-between="swipeOnMobile ? 30 : 18"
       :breakpoints="{
-        768: { enabled: true },
+        768: { enabled: true, spaceBetween: 18 },
         1050: { enabled: true, spaceBetween: 30 },
       }"
       :keyboard="{ enabled: true }"
@@ -68,9 +73,7 @@ const recommended = computed(() =>
           >
             {{ item.title }}
           </h3>
-          <p class="mt-1 text-xl leading-[30px]">
-            ${{ item.price }}
-          </p>
+          <p class="mt-1 text-xl leading-[30px]">${{ item.price }}</p>
         </NuxtLink>
       </SwiperSlide>
     </Swiper>

@@ -182,7 +182,15 @@ function buy() {
         </div>
       </section>
     </div>
-    <section class="mt-[clamp(32px,5vw,48px)] grid gap-7 max-[450px]:mt-6 max-[450px]:gap-4" aria-labelledby="story-title">
+    <section
+      class="mt-[clamp(32px,5vw,48px)] grid gap-7 max-[450px]:gap-4"
+      :class="
+        isSignatureShow
+          ? 'max-[450px]:mt-10 wide:mt-9 wide:gap-8'
+          : 'max-[450px]:mt-6'
+      "
+      aria-labelledby="story-title"
+    >
       <ExhibitImage
         v-if="isSignatureShow"
         name="geometry"
@@ -191,14 +199,18 @@ function buy() {
         preload-media="(min-width: 900px)"
         alt="由金屬三角面組成的建築立面"
       />
-      <div class="grid gap-5" :class="isSignatureShow ? 'max-[450px]:contents wide:grid-cols-[minmax(0,350px)_minmax(0,1fr)] wide:gap-[30px]' : undefined">
+      <div
+        class="grid gap-5"
+        :class="
+          isSignatureShow
+            ? 'max-[450px]:contents wide:grid-cols-[minmax(0,350px)_minmax(0,1fr)] wide:gap-[30px]'
+            : undefined
+        "
+      >
         <ExhibitImage
           v-if="isSignatureShow"
           name="architecture"
-          class="
-            aspect-[350/420] w-full object-cover max-[450px]:order-last max-[450px]:aspect-[345/559]
-            wide:aspect-[350/560]
-          "
+          class="aspect-[350/420] w-full object-cover max-[450px]:order-last max-[450px]:aspect-[345/559] wide:aspect-[350/559]"
           sizes="(min-width: 900px) 350px, 100vw"
           alt="交錯的白色鋼構與展場樓梯"
         />
@@ -206,13 +218,18 @@ function buy() {
           <h2 id="story-title" class="text-xl font-bold">
             {{ isSignatureShow ? "藝饗宴" : "展覽介紹" }}
           </h2>
-          <p v-if="isSignatureShow">
-            Celebration of Style and Art
-          </p>
-          <p class="text-muted">{{ item.description }}</p>
-          <p v-if="isSignatureShow" class="text-muted">
-            從裝置作品、展場動線到建築細節，展覽邀請觀眾留意日常中容易錯過的設計。不同媒材並置，讓同一個題目在各自的觀看經驗中有了不同答案。
-          </p>
+          <p v-if="isSignatureShow">Celebration of Style and Art</p>
+          <template v-if="isSignatureShow">
+            <p class="text-muted">
+              藝饗宴集結來自美國、日本和臺灣的藝術家與時尚設計師。展品橫跨街頭塗鴉、彩繪雕塑、潮流玩具與時裝，也借用觀眾熟悉的品牌符號來談流行文化。同一個符號出現在不同作品裡，可能成了笑話，也可能帶出藝術家對消費與時尚的觀察。展間把這些作品放在一起，讓觀眾看見各種媒材如何回應同一個題目。
+            </p>
+            <p class="text-muted">
+              展區借展作品包括林淵的創作、村上隆的超扁平藝術、洪易的彩繪雕塑與
+              KAWS
+              的潮流玩具。這些作品從民間題材、街頭文化和收藏市場取材，展現當代藝術與日常生活的連結。時尚展品可見 Death NYC 借名牌圖像做出的諷刺、臺灣服裝設計師吳日云的創作，以及郭彥甫在演藝工作之外的藝術作品。展出的雕塑也有賴冠仲的創作，陳薇與李崇德則帶來橫跨藝術與時尚設計的作品。韓國設計團隊 Sakubo 打造的療癒角色俊寶 Zunbo，與日本藝術家喜久田尚美、南館麻美子的作品一同展出。從借展作品到展場空間，品牌符號、服飾與人物造型在不同媒材間互相呼應。
+            </p>
+          </template>
+          <p v-else class="text-muted">{{ item.description }}</p>
           <dl class="flex flex-wrap gap-x-6 gap-y-3 [&_dt]:font-bold">
             <div>
               <dt>展覽期間</dt>

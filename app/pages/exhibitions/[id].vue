@@ -214,11 +214,17 @@ function buy() {
           sizes="(min-width: 900px) 350px, 100vw"
           alt="交錯的白色鋼構與展場樓梯"
         />
-        <div v-reveal class="grid content-start gap-3 max-[450px]:order-first">
+        <div
+          v-reveal
+          class="grid content-start gap-3 max-[450px]:order-first"
+          :class="isSignatureShow ? 'max-[450px]:min-h-[656px]' : undefined"
+        >
           <h2 id="story-title" class="text-xl font-bold">
             {{ isSignatureShow ? "藝饗宴" : "展覽介紹" }}
           </h2>
-          <p v-if="isSignatureShow">Celebration of Style and Art</p>
+          <p v-if="isSignatureShow" class="max-[450px]:-mt-2 max-[450px]:leading-[30px]">
+            Celebration of Style and Art
+          </p>
           <template v-if="isSignatureShow">
             <p class="text-muted">
               藝饗宴集結來自美國、日本和臺灣的藝術家與時尚設計師。展品橫跨街頭塗鴉、彩繪雕塑、潮流玩具與時裝，也借用觀眾熟悉的品牌符號來談流行文化。同一個符號出現在不同作品裡，可能成了笑話，也可能帶出藝術家對消費與時尚的觀察。展間把這些作品放在一起，讓觀眾看見各種媒材如何回應同一個題目。

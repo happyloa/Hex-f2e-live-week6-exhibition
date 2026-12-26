@@ -10,7 +10,9 @@ useSeoMeta({
   <article class="shell grid gap-[25px] py-[clamp(30px,6vw,72px)]">
     <header class="grid gap-2">
       <p class="font-bold text-brand">直播文字回顧</p>
-      <h1 class="section-heading">開幕對談：藝術展演巡禮</h1>
+      <h1 class="section-heading">
+        開幕對談：<span class="inline-block">藝術展演巡禮</span>
+      </h1>
       <p>跟著導覽走進展場，從動線、材質和光線理解策展如何影響觀看體驗。</p>
     </header>
     <ExhibitImage

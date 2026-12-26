@@ -18,7 +18,11 @@ const visible = computed(() => {
 const heading = computed(() =>
   category.value ? `${category.value.label}展覽` : "展覽一覽",
 );
-useSeoMeta({ title: heading });
+const description = computed(
+  () =>
+    `瀏覽${category.value ? heading.value : "全部展覽"}的介紹與展期，挑選展覽並體驗線上購票。`,
+);
+useSeoMeta({ title: heading, description });
 </script>
 
 <template>

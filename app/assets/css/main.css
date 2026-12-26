@@ -113,6 +113,14 @@
     }
   }
 
+  /* The footer stays at the bottom of the window on short pages. */
+  #__nuxt {
+    @apply flex min-h-dvh flex-col;
+  }
+  main {
+    @apply flex-1;
+  }
+
   a {
     @apply underline;
   }
@@ -201,7 +209,7 @@
     @apply grid gap-1;
   }
   .field input {
-    @apply min-h-field-control w-full rounded-sm border border-line bg-white px-[.6875rem] py-1 text-ink aria-invalid:border-accent;
+    @apply min-h-field-control w-full scroll-mt-10 rounded-sm border border-line bg-white px-[.6875rem] py-1 text-ink aria-invalid:border-accent;
   }
   .form-error {
     @apply text-sm text-brand;
@@ -213,7 +221,7 @@
     @apply fixed top-2 left-2 z-20 -translate-y-[140%] bg-white px-4 py-2 focus:translate-y-0;
   }
   .support-page {
-    @apply min-h-[45vh] max-w-[800px] py-[clamp(36px,6vw,72px)];
+    @apply max-w-[540px] py-[clamp(36px,6vw,72px)];
   }
   .support-panel {
     @apply mt-5 grid gap-4 border border-line border-t-3 border-t-brand p-[clamp(18px,4vw,32px)];

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineProps<{ mobileCategories?: boolean }>();
-const { count, isCartOpen, ready } = useTicketCart();
+const { count, openCart, ready } = useTicketCart();
 const { name } = useDemoAccount();
 const categoryMenu = ref<HTMLElement>();
 const accountLinks = computed(() =>
@@ -59,7 +59,7 @@ onMounted(() => {
           :aria-label="`購物車，${count} 張票券`"
           aria-haspopup="dialog"
           :disabled="!ready"
-          @click="isCartOpen = true"
+          @click="openCart"
         >
           <MaterialIcon name="ticket" />
           <span

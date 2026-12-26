@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import { cartStorageKey } from "~/composables/useTicketCart";
-import { favoriteStoragePrefix } from "~/composables/useFavorites";
-const { restore, restoreCart } = useTicketCart();
-const { restore: restoreAccount } = useDemoAccount();
-const { restore: restoreFavorites } = useFavorites();
+useStoredState();
 const route = useRoute();
 const checkout = computed(() =>
   ["/checkout/cart", "/checkout/details", "/checkout/payment"].includes(
@@ -18,20 +14,6 @@ const utilityPage = computed(
     route.path.startsWith("/account/") ||
     route.path.startsWith("/visit/"),
 );
-
-function syncLocalStorage(event: StorageEvent) {
-  if (event.key === null || event.key === cartStorageKey) restoreCart();
-  if (event.key === null || event.key.startsWith(favoriteStoragePrefix))
-    restoreFavorites();
-}
-
-onMounted(() => {
-  restore();
-  restoreAccount();
-  restoreFavorites();
-  window.addEventListener("storage", syncLocalStorage);
-});
-onBeforeUnmount(() => window.removeEventListener("storage", syncLocalStorage));
 </script>
 
 <template>

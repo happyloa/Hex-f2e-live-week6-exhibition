@@ -3,19 +3,29 @@ import { couponDiscount, demoCoupon } from "~/composables/useTicketCart";
 import { newTaiwanDollars } from "~/data/exhibitions";
 
 definePageMeta({ key: (route) => route.path });
-const steps = [
-  { id: "cart", label: "確認訂單" },
-  { id: "details", label: "填寫訂購資訊" },
-  { id: "payment", label: "填寫付款資訊" },
-  { id: "complete", label: "完成訂購" },
+const pages = [
+  {
+    id: "cart",
+    label: "確認訂單",
+    description: "確認購物車裡的展覽票券、票種、張數與金額。",
+  },
+  {
+    id: "details",
+    label: "填寫訂購資訊",
+    description: "填寫訂購人的聯絡資訊，並可輸入示範優惠碼。",
+  },
+  {
+    id: "payment",
+    label: "填寫付款資訊",
+    description: "使用示範卡填寫付款資訊並完成訂購，不會實際扣款。",
+  },
 ] as const;
+const steps = [...pages, { id: "complete", label: "完成訂購" }] as const;
 const route = useRoute();
-const index = steps.findIndex(
-  ({ id }) => id === route.params.step && id !== "complete",
-);
-const step = steps[index]!;
+const index = pages.findIndex(({ id }) => id === route.params.step);
+const step = pages[index]!;
 if (!step)
-  throw createError({ statusCode: 404, statusMessage: "找不到結帳頁面" });
+  throw createError({ statusCode: 404, message: "找不到結帳頁面", fatal: true });
 
 const isReview = step.id === "cart";
 
@@ -48,7 +58,11 @@ const canProceed = computed(
     count.value > 0 &&
     (step.id !== "payment" || checkout.value.detailsConfirmed),
 );
-useSeoMeta({ title: step.label, robots: "noindex, nofollow" });
+useSeoMeta({
+  title: step.label,
+  description: step.description,
+  robots: "noindex, nofollow",
+});
 
 watch(
   ready,
@@ -62,10 +76,7 @@ watch(
 async function setError(field: typeof invalid.value, text: string) {
   invalid.value = field;
   error.value = text;
-  await nextTick();
-  document
-    .querySelector<HTMLInputElement>("#checkout-form [aria-invalid]")
-    ?.focus();
+  await focusInvalidField();
 }
 
 function clearError() {
@@ -316,13 +327,13 @@ async function pay() {
       <p v-if="!ready">正在讀取購物車…</p>
       <template v-else-if="!count">
         <p>購物車目前沒有票券。</p>
-        <NuxtLink class="button button--outline" to="/exhibitions"
+        <NuxtLink class="button" to="/exhibitions"
           >瀏覽展覽</NuxtLink
         >
       </template>
       <template v-else>
         <p>請先填寫訂購資訊。</p>
-        <NuxtLink class="button button--outline" to="/checkout/details"
+        <NuxtLink class="button" to="/checkout/details"
           >填寫訂購資訊</NuxtLink
         >
       </template>

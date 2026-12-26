@@ -182,6 +182,12 @@ export function useTicketCart() {
       updateQuantity(exhibitionId, type, (current?.quantity ?? 0) + quantity);
   }
 
+  /** Focuses the opener first (Safari skips this on click), so the dialog can return focus to it. */
+  function openCart(event: Event) {
+    (event.currentTarget as HTMLElement).focus({ preventScroll: true });
+    isCartOpen.value = true;
+  }
+
   function confirmDetails(coupon: string) {
     checkout.value = {
       detailsConfirmed: true,
@@ -223,6 +229,7 @@ export function useTicketCart() {
     restoreCart,
     updateQuantity,
     add,
+    openCart,
     confirmDetails,
     placeOrder,
   };

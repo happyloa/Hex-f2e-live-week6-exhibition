@@ -13,6 +13,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: "zh-Hant-TW" },
+      title: "策展與售票",
       titleTemplate: "%s｜EXHIBINECTION",
       meta: [
         {

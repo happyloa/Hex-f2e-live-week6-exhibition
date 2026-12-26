@@ -8,7 +8,11 @@ const orderExhibitions = computed(() =>
   ),
 );
 const exhibition = computed(() => orderExhibitions.value[0]);
-useSeoMeta({ title: "完成訂購", robots: "noindex, nofollow" });
+useSeoMeta({
+  title: "完成訂購",
+  description: "查看展覽憑證代碼與訂單總額，前往線上展間。",
+  robots: "noindex, nofollow",
+});
 </script>
 
 <template>
@@ -60,7 +64,7 @@ useSeoMeta({ title: "完成訂購", robots: "noindex, nofollow" });
       <h1 id="complete-title" class="text-xl/[1.5] text-brand">
         {{ ready ? "目前沒有完成的訂單" : "正在讀取訂單…" }}
       </h1>
-      <NuxtLink v-if="ready" class="button button--outline" to="/exhibitions"
+      <NuxtLink v-if="ready" class="button" to="/exhibitions"
         >瀏覽展覽</NuxtLink
       >
     </div>

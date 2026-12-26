@@ -115,9 +115,9 @@ useSeoMeta({ title: "首頁", ogTitle: "EXHIBINECTION 策展與售票" });
       </article>
     </div>
   </section>
-  <section v-reveal class="shell pt-6 md:pt-15" aria-labelledby="live-title">
+  <section class="shell pt-6 md:pt-15" aria-labelledby="live-title">
     <h2 id="live-title" class="section-heading">直播回顧</h2>
-    <div class="relative isolate mt-2 md:mt-6">
+    <div v-reveal class="relative isolate mt-2 md:mt-6">
       <ExhibitImage
         class="absolute inset-0 -z-10 size-full object-cover"
         name="live-gallery"

@@ -8,7 +8,7 @@ import {
 definePageMeta({ key: (route) => route.path });
 const route = useRoute();
 const item = findExhibition(route.params.id)!;
-if (!item) throw createError({ statusCode: 404, statusMessage: "找不到展間" });
+if (!item) throw createError({ statusCode: 404, message: "找不到展間", fatal: true });
 const { order, ready } = useTicketCart();
 const tickets = computed(
   () =>
@@ -18,18 +18,26 @@ const code = ref("");
 const error = ref("");
 const admitted = ref(false);
 const ticketPath = { path: exhibitionPath(item.id), hash: "#tickets" };
-useSeoMeta({ title: `${item.title}｜線上展間`, robots: "noindex, nofollow" });
+useSeoMeta({
+  title: `${item.title}｜線上展間`,
+  description: `輸入展覽憑證代碼，進入「${item.title}」線上展間。`,
+  robots: "noindex, nofollow",
+});
 
 function enter() {
   if (code.value.trim().toLowerCase() === order.value?.code)
     admitted.value = true;
-  else error.value = "展覽憑證代碼不符，請確認訂單上的代碼。";
+  else {
+    error.value = "展覽憑證代碼不符，請確認訂單上的代碼。";
+    focusInvalidField();
+  }
 }
 </script>
 
 <template>
-  <section class="shell support-page max-w-[920px]">
-    <h1 class="section-heading">{{ item.title }}・線上展間</h1>
+  <section class="shell support-page" :class="{ 'max-w-[730px]': admitted }">
+    <p class="font-bold text-brand">線上展間</p>
+    <h1 class="section-heading mt-2">{{ item.title }}</h1>
     <p v-if="!ready" class="support-panel text-muted">正在讀取示範票券…</p>
     <div v-else-if="!tickets.length" class="support-panel">
       <p>這個瀏覽器還沒有這場展覽的示範票券。</p>
@@ -51,10 +59,11 @@ function enter() {
           autocapitalize="none"
           spellcheck="false"
           :aria-invalid="!!error || undefined"
+          :aria-describedby="error ? 'visit-error' : undefined"
           @input="error = ''"
         />
       </label>
-      <p v-if="error" class="form-error" role="alert">{{ error }}</p>
+      <p v-if="error" id="visit-error" class="form-error" role="alert">{{ error }}</p>
       <div class="support-actions">
         <button class="button" type="submit">進入展間</button>
         <NuxtLink class="plain-link" to="/checkout/complete"
@@ -74,7 +83,7 @@ function enter() {
         class="aspect-[2] w-full object-cover"
         :name="item.image"
         :alt="item.alt"
-        sizes="(min-width: 900px) 800px, 95vw"
+        sizes="(min-width: 768px) 664px, calc(100vw - 66px)"
         priority
       />
       <p>{{ item.description }}</p>

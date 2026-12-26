@@ -12,8 +12,8 @@ import {
 definePageMeta({ key: (route) => route.path });
 const route = useRoute();
 const item = findExhibition(route.params.id)!;
-if (!item) throw createError({ statusCode: 404, statusMessage: "找不到展覽" });
-const { add, isCartOpen, ready: cartReady } = useTicketCart();
+if (!item) throw createError({ statusCode: 404, message: "找不到展覽", fatal: true });
+const { add, openCart, ready: cartReady } = useTicketCart();
 const { ids, toggle, ready: favoritesReady } = useFavorites();
 const quantity = ref(1);
 const type = ref<TicketType>("full");
@@ -40,9 +40,9 @@ async function copyLink() {
   }
 }
 
-function buy() {
+function buy(event: Event) {
   add(item.id, type.value, quantity.value);
-  isCartOpen.value = true;
+  openCart(event);
 }
 </script>
 
@@ -200,7 +200,7 @@ function buy() {
       <dl class="mt-3 flex flex-wrap gap-x-6 gap-y-3 [&_dt]:font-bold">
         <div>
           <dt>展覽期間</dt>
-          <dd>{{ datePeriod(item) }}</dd>
+          <dd class="font-roboto">{{ datePeriod(item) }}</dd>
         </div>
         <div>
           <dt>展覽地點</dt>

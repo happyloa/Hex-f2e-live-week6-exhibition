@@ -35,6 +35,12 @@ function closeDrawer() {
   dialog.value?.close();
   document.documentElement.style.scrollbarGutter = "";
 }
+
+// Entering or leaving the error page removes an open drawer before its transition ends.
+onBeforeUnmount(() => {
+  isCartOpen.value = false;
+  document.documentElement.style.scrollbarGutter = "";
+});
 </script>
 
 <template>

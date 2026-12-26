@@ -45,7 +45,7 @@ onBeforeUnmount(() => window.removeEventListener("storage", syncLocalStorage));
     <NuxtPage />
   </main>
   <SiteFooter
-    v-if="!checkout && route.path !== '/checkout/complete'"
+    v-if="!route.path.startsWith('/checkout/')"
     :newsletter="!utilityPage"
   />
   <CartDrawer />

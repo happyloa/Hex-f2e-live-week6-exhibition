@@ -12,9 +12,11 @@ export const categories = [
   { id: "limited", label: "期間限定" },
 ] as const;
 
+const siteUrl = "https://hex-f2e-live-week6-exhibition.piafyoyo06.workers.dev";
+
 type Category = (typeof categories)[number]["id"];
 
-interface Exhibition {
+export interface Exhibition {
   id: string;
   title: string;
   category: Category;
@@ -23,6 +25,7 @@ interface Exhibition {
   description: string;
   venue: string;
   price: number;
+  /** YYYY/MM/DD */
   start: string;
   end: string;
   limited?: boolean;
@@ -39,8 +42,8 @@ export const exhibitions: Exhibition[] = [
       "一年一度的台味設計展由經濟部工業局主辦、台灣創意設計中心執行，每年，針對在地生活、文化及產業發展特色，運用設計思考詮釋新時代的意涵，並以展覽呈現在地設計。",
     venue: "松山文創園區",
     price: 350,
-    start: "01 JUN",
-    end: "31 OCT",
+    start: "2020/06/01",
+    end: "2020/10/31",
     limited: true,
   },
   {
@@ -50,11 +53,11 @@ export const exhibitions: Exhibition[] = [
     image: "online-design",
     alt: "綠色光線照亮黑暗展間與觀眾剪影",
     description:
-      "這是一個專屬於設計系畢業生的展覽，沒有華麗的名號、沒有浮誇的獎賞。讓我們用作品與理念，去碰撞真實世界裡的各種問題，創造更多美好的人事物。讓這個地球、這個世界變成一個人心目中的理想鄉。",
+      "這是一個專屬於設計系畢業生的展覽，沒有華麗的名號、沒有浮誇的獎賞。讓我們用作品與理念，去碰撞真實世界裡的各種問題，創造更多美好的人事物。讓這個地球、這個世界變成每一個人心目中的理想鄉。",
     venue: "線上展間",
     price: 350,
-    start: "01 JUN",
-    end: "31 OCT",
+    start: "2020/06/01",
+    end: "2020/10/31",
   },
   {
     id: "kaohsiung-design",
@@ -66,8 +69,8 @@ export const exhibitions: Exhibition[] = [
       "設計大高雄究竟是怎麼一回事？在這「設計」詞彙有點氾濫的年代，或許我們也搞不清楚究竟誰被誰設計了，設計生活？還是被生活設計？而當高雄這座城市建設硬體已相當程度完備時，文化軟實力又該如何輸出？",
     venue: "高雄駁二藝術特區",
     price: 350,
-    start: "01 JUN",
-    end: "31 OCT",
+    start: "2020/06/01",
+    end: "2020/10/31",
   },
   {
     id: "city-in-blocks",
@@ -78,8 +81,8 @@ export const exhibitions: Exhibition[] = [
     description: "在重組與堆疊之間，從模型的細節辨認一座城市的尺度與節奏。",
     venue: "線上展間",
     price: 350,
-    start: "01 JUL",
-    end: "31 OCT",
+    start: "2020/07/01",
+    end: "2020/10/31",
     limited: true,
   },
   {
@@ -91,8 +94,8 @@ export const exhibitions: Exhibition[] = [
     description: "一束光、一座舞台，透過靜止的造形探索表演與觀者的關係。",
     venue: "線上展間",
     price: 350,
-    start: "15 JUL",
-    end: "30 SEP",
+    start: "2020/07/15",
+    end: "2020/09/30",
     limited: true,
   },
   {
@@ -104,8 +107,8 @@ export const exhibitions: Exhibition[] = [
     description: "用一件件展品練習觀察，讓孩子和大人一起走進科學與收藏的歷史。",
     venue: "線上展間",
     price: 350,
-    start: "01 AUG",
-    end: "31 OCT",
+    start: "2020/08/01",
+    end: "2020/10/31",
   },
   {
     id: "taipei-contemporary",
@@ -117,8 +120,8 @@ export const exhibitions: Exhibition[] = [
       "沿著光影與幾何進入當代藝術的展場，從不同角度重新觀看熟悉的空間。",
     venue: "台北展場",
     price: 350,
-    start: "01 JUN",
-    end: "31 OCT",
+    start: "2020/06/01",
+    end: "2020/10/31",
     limited: true,
   },
   {
@@ -130,8 +133,8 @@ export const exhibitions: Exhibition[] = [
     description: "沿著燈光、舞台與聆聽位置，想像聲音如何形塑一場表演的空間。",
     venue: "線上展間",
     price: 350,
-    start: "01 JUL",
-    end: "31 AUG",
+    start: "2020/07/01",
+    end: "2020/08/31",
   },
   {
     id: "market-tables",
@@ -143,8 +146,8 @@ export const exhibitions: Exhibition[] = [
       "從街口攤位到家中餐桌，透過模型觀察市場如何安排採買、停留與用餐的路線。",
     venue: "線上展間",
     price: 350,
-    start: "01 AUG",
-    end: "31 OCT",
+    start: "2020/08/01",
+    end: "2020/10/31",
   },
   {
     id: "walk-the-city",
@@ -156,8 +159,8 @@ export const exhibitions: Exhibition[] = [
       "用建築細節規劃一段城市漫遊，從樓梯、通道與天窗認識不同的空間層次。",
     venue: "線上展間",
     price: 350,
-    start: "01 SEP",
-    end: "31 OCT",
+    start: "2020/09/01",
+    end: "2020/10/31",
   },
   {
     id: "frames-in-motion",
@@ -169,8 +172,8 @@ export const exhibitions: Exhibition[] = [
       "把走動的身影和展牆視為連續畫格，從取景與節奏理解影像如何呈現時間。",
     venue: "線上展間",
     price: 350,
-    start: "01 SEP",
-    end: "31 OCT",
+    start: "2020/09/01",
+    end: "2020/10/31",
     limited: true,
   },
 ];
@@ -201,5 +204,36 @@ export function exhibitionPath(id: string) {
 }
 
 export function newTaiwanDollars(price: number) {
-  return `NT$${new Intl.NumberFormat("en-TW").format(price)}`;
+  return `NT$${price}`;
+}
+
+const months = [
+  "JAN",
+  "FEB",
+  "MAR",
+  "APR",
+  "MAY",
+  "JUN",
+  "JUL",
+  "AUG",
+  "SEP",
+  "OCT",
+  "NOV",
+  "DEC",
+];
+
+/** 2020/06/01 → 01 JUN */
+export function dayMonth(date: string) {
+  const [, month, day] = date.split("/");
+  return `${day} ${months[Number(month) - 1]}`;
+}
+
+export function datePeriod({ start, end }: Exhibition) {
+  return `${dayMonth(start)} — ${dayMonth(end)}`;
+}
+
+export function facebookShareUrl(id: string) {
+  const url = new URL("https://www.facebook.com/sharer/sharer.php");
+  url.searchParams.set("u", siteUrl + exhibitionPath(id));
+  return url.href;
 }

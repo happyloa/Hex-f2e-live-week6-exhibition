@@ -9,7 +9,7 @@
 | `public/images/exhibitions/` | 展覽封面、推薦卡片與展覽內文照片 |
 | `public/images/site/` | 首頁主視覺和電子報背景 |
 | `public/images/recap/` | 直播回顧背景與主持人 |
-| `public/images/brand/` | 網站 favicon 與 Facebook 圖檔 |
+| `public/images/brand/` | 網站 favicon |
 
 同一張圖片的變體命名為 `名稱-實際像素寬度.webp`。更新圖片時，從課程原始檔輸出 WebP，保留原始比例並移除中繼資料。照片採約 69–79 的品質值和高壓縮 effort。品牌圖檔採無損 WebP。原始 JPG、PNG 不隨網站發布。
 
@@ -28,9 +28,9 @@
 | 直播回顧         | `people2.png`、`people.png`                                                                                                                 |
 | 電子報背景       | `wladislaw-peljuchno-Y_f1aHpR1tc-unsplash.jpg`                                                                                              |
 
-字型採 Roboto 和 Noto Sans TC。站內繁中文案使用自託管的 Noto Sans TC 字型子集，未收錄的字元由 Fontsource 的完整字型補齊。介面圖示使用內嵌的 Google Material Icons 向量圖示，Facebook 圖檔使用課程素材。 [Material Icons 原始碼](https://github.com/google/material-design-icons) · [圖示授權](material-icons-license.txt)
+字型採 Roboto 和 Noto Sans TC。站內繁中文案使用自託管的 Noto Sans TC 字型子集，未收錄的字元由 Fontsource 的完整字型補齊。介面圖示與 Facebook 圖示使用內嵌的 Google Material Icons 向量圖示。 [Material Icons 原始碼](https://github.com/google/material-design-icons) · [圖示授權](material-icons-license.txt)
 
-從下方固定版本下載 Noto Sans TC 可變字型後，可重新產生子集。一般安裝與建置會直接使用已提交的 WOFF2 檔案。 [Noto Sans TC 原始字型](https://github.com/google/fonts/blob/b950a7257470b900078f2bf3223823a8602de7e1/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf) · [SIL 開源字型授權](noto-sans-tc-license.txt)
+新增或修改站內文案後，請重新產生子集。腳本會收錄原始碼中的漢字、全形符號，以及間隔號「・」所在的假名區段。目前的子集由 Windows 內建的 Noto Sans TC 可變字型 2.04 版（`C:\Windows\Fonts\NotoSansTC-VF.ttf`）產生，也可改用下方固定版本。一般安裝與建置會直接使用已提交的 WOFF2 檔案。 [Noto Sans TC 原始字型](https://github.com/google/fonts/blob/b950a7257470b900078f2bf3223823a8602de7e1/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf) · [SIL 開源字型授權](noto-sans-tc-license.txt)
 
 ```sh
 npm run fonts:subset -- "/path/to/NotoSansTC[wght].ttf"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { exhibitionPath, exhibitions } from "~/data/exhibitions";
+import { datePeriod, exhibitionPath, exhibitions } from "~/data/exhibitions";
 const { ids, ready, toggle } = useFavorites();
 const favorites = computed(() =>
   exhibitions.filter(({ id }) => ids.value.includes(id)),
@@ -23,7 +23,7 @@ useSeoMeta({ title: "我的收藏", robots: "noindex, nofollow" });
           <ExhibitImage class="aspect-[1.4] w-[clamp(54px,18vw,110px)] object-cover" :name="item.image" sizes="110px" />
           <div>
             <h2 class="text-base font-bold group-hover:underline">{{ item.title }}</h2>
-            <p class="text-sm text-muted">{{ item.start }} — {{ item.end }}</p>
+            <p class="text-sm text-muted">{{ datePeriod(item) }}</p>
           </div>
         </NuxtLink>
         <button

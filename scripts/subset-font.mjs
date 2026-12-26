@@ -17,7 +17,7 @@ const files = (await readdir(appPath, { recursive: true }))
 const text = await Promise.all(
   files.map((path) => readFile(new URL(path.replaceAll("\\", "/"), app), "utf8")),
 );
-const characters = [...new Set(text.join("").match(/[\p{Script=Han}\u3000-\u303f\uff00-\uffef]/gu))]
+const characters = [...new Set(text.join("").match(/[\p{Script=Han}\u3000-\u30ff\uff00-\uffef]/gu))]
   .sort()
   .join("");
 const subset = await subsetFont(await readFile(sourceFont), characters, {

@@ -41,7 +41,7 @@ async function submit() {
         />
       </label>
       <p v-if="error" class="form-error" role="alert">{{ error }}</p>
-      <button class="button button--block" type="submit" :disabled="!ready">
+      <button class="button" type="submit" :disabled="!ready">
         {{ title }}
       </button>
       <NuxtLink

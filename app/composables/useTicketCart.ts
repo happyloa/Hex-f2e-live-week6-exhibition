@@ -23,7 +23,11 @@ const checkoutStorageKey = "exhibinection.checkout.v1";
 export const demoCoupon = "TG87526";
 export const maxQuantity = 10;
 
-export function cartLineKey(line: CartLine) {
+export function couponDiscount(coupon: string, subtotal: number) {
+  return coupon === demoCoupon ? Math.min(subtotal, 50) : 0;
+}
+
+function cartLineKey(line: CartLine) {
   return `${line.exhibitionId}:${line.type}`;
 }
 
@@ -83,21 +87,23 @@ export function useTicketCart() {
     detailsConfirmed: false,
     coupon: "",
   }));
+  const items = computed(() =>
+    lines.value.map((line) => ({
+      ...line,
+      key: cartLineKey(line),
+      exhibition: findExhibition(line.exhibitionId)!,
+    })),
+  );
   const count = computed(() =>
     lines.value.reduce((sum, line) => sum + line.quantity, 0),
   );
   const subtotal = computed(() =>
-    lines.value.reduce((sum, line) => {
-      const exhibition = findExhibition(line.exhibitionId);
-      return exhibition
-        ? sum + ticketPrice(exhibition, line.type) * line.quantity
-        : sum;
-    }, 0),
+    items.value.reduce(
+      (sum, { exhibition, type, quantity }) =>
+        sum + ticketPrice(exhibition, type) * quantity,
+      0,
+    ),
   );
-  const discount = computed(() =>
-    checkout.value.coupon === demoCoupon ? Math.min(subtotal.value, 50) : 0,
-  );
-  const total = computed(() => subtotal.value - discount.value);
 
   function restoreCart() {
     lines.value = validLines(readStorage("localStorage", cartStorageKey));
@@ -112,7 +118,7 @@ export function useTicketCart() {
     const savedLines = validLines(savedOrder?.lines);
     if (
       typeof savedOrder?.code === "string" &&
-      /^ex\d{8}$/.test(savedOrder.code) &&
+      /^(qr\d{6}|ex\d{8})$/.test(savedOrder.code) &&
       typeof savedOrder.total === "number" &&
       Number.isFinite(savedOrder.total) &&
       savedOrder.total >= 0 &&
@@ -187,14 +193,15 @@ export function useTicketCart() {
   function placeOrder() {
     if (!lines.value.length || !checkout.value.detailsConfirmed) return false;
     const digits = (
-      crypto.getRandomValues(new Uint32Array(1))[0]! % 100_000_000
+      crypto.getRandomValues(new Uint32Array(1))[0]! % 1_000_000
     )
       .toString()
-      .padStart(8, "0");
+      .padStart(6, "0");
     const completed = {
-      code: `ex${digits}`,
+      code: `qr${digits}`,
       lines: lines.value,
-      total: total.value,
+      total:
+        subtotal.value - couponDiscount(checkout.value.coupon, subtotal.value),
     };
     order.value = completed;
     writeStorage("localStorage", orderStorageKey, completed);
@@ -205,15 +212,13 @@ export function useTicketCart() {
   }
 
   return {
-    lines,
+    items,
     ready,
     isCartOpen,
     order,
     checkout,
     count,
     subtotal,
-    discount,
-    total,
     restore,
     restoreCart,
     updateQuantity,

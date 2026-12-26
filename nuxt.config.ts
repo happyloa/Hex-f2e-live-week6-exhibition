@@ -49,6 +49,7 @@ export default defineNuxtConfig({
         "/account/sign-up",
         "/favorites",
         "/recap",
+        "/ui-kit",
         ...exhibitions.flatMap(({ id }) => [
           `/exhibitions/${id}`,
           `/visit/${id}`,

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { A11y, Keyboard, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/vue";
-import { exhibitionPath, findExhibition } from "~/data/exhibitions";
+import { findExhibition } from "~/data/exhibitions";
 
 const props = defineProps<{ exclude?: string; swipeOnMobile?: boolean }>();
 const modules = [A11y, Keyboard, Pagination];
@@ -41,28 +41,7 @@ const recommended = computed(() =>
       }"
     >
       <SwiperSlide v-for="item in recommended" :key="item.id" tag="li">
-        <NuxtLink
-          class="group block no-underline"
-          :to="exhibitionPath(item.id)"
-          draggable="false"
-        >
-          <ExhibitImage
-            class="aspect-square w-full border-divider object-cover md:border"
-            :class="{
-              'object-[9%_50%] md:object-[35%_50%]': item.image === 'museum',
-            }"
-            :name="item.image"
-            :alt="item.alt"
-            sizes="(min-width: 768px) 350px, calc(100vw - 30px)"
-            draggable="false"
-          />
-          <h3
-            class="pt-2 text-xl/[1.5] font-bold group-hover:text-brand group-hover:underline md:pt-1"
-          >
-            {{ item.title }}
-          </h3>
-          <p class="mt-1 font-roboto text-xl/[1.5]">${{ item.price }}</p>
-        </NuxtLink>
+        <ExhibitionCard :exhibition="item" />
       </SwiperSlide>
     </Swiper>
   </section>

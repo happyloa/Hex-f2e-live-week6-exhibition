@@ -2,7 +2,7 @@
 
 六角學院切版直播班第六週作業。依 Adobe XD 設計稿製作的展覽售票網站，支援桌機與手機，可以瀏覽展覽、選擇票種與張數，並走完示範購票流程。
 
-[線上展示](https://hex-f2e-live-week6-exhibition.piafyoyo06.workers.dev/) · [Adobe XD 設計稿](https://xd.adobe.com/view/057f9d4e-6781-43fe-9aea-9f73f67dd2fd-502c/grid/) · [課程素材](https://github.com/hexschool/webLayoutTraining1st/tree/master/exhibition-week6)
+[線上展示](https://hex-f2e-live-week6-exhibition.piafyoyo06.workers.dev/) · [Adobe XD 設計稿](https://xd.adobe.com/view/057f9d4e-6781-43fe-9aea-9f73f67dd2fd-502c/grid/) · [課程素材](https://github.com/hexschool/webLayoutTraining1st/tree/master/exhibition-week6) · [UI Kit](https://hex-f2e-live-week6-exhibition.piafyoyo06.workers.dev/ui-kit)
 
 ## 功能特色
 
@@ -42,6 +42,7 @@
 | `/favorites` | 我的收藏（設計稿外補做） |
 | `/account` | 示範帳戶，可修改顯示名稱或登出（設計稿外補做） |
 | `/account/sign-in`、`/account/sign-up` | 登入與註冊（設計稿外補做） |
+| `/ui-kit` | UI Kit，列出色票、字型、圖示與共用元件（設計稿外補做） |
 | 其他網址 | 404 頁面（設計稿外補做） |
 
 空購物車、沒有訂單等狀態也是設計稿外補做。

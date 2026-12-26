@@ -1,6 +1,6 @@
 # 設計系統
 
-EXHIBINECTION 使用 Tailwind CSS 4。全站的設計 token 和共用樣式集中在 [Tailwind 入口](../app/assets/css/main.css)。Nuxt 透過 `@tailwindcss/vite` 編譯頁面與 Vue 元件中的 utilities。
+EXHIBINECTION 使用 Tailwind CSS 4。全站的設計 token 和共用樣式集中在 [Tailwind 入口](../app/assets/css/main.css)。Nuxt 透過 `@tailwindcss/vite` 編譯頁面與 Vue 元件中的 utilities。色票、字級與元件的實際樣式可在 [UI Kit](https://hex-f2e-live-week6-exhibition.piafyoyo06.workers.dev/ui-kit) 頁面查看。
 
 ## 設計 token
 
